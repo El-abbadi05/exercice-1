@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>QCM </title>
+  <style>
+    .correct {
+      color: green;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<h1>QCM avec cases à cocher</h1>
+
+<form id="qcmForm">
+
+  <p>1️ Quels fruits sont jaunes ?</p>
+  <label><input type="checkbox" name="q1" value="Banane"> Banane</label><br>
+  <label><input type="checkbox" name="q1" value="Citron"> Citron</label><br>
+  <label><input type="checkbox" name="q1" value="Fraise"> Fraise</label><br>
+  <label><input type="checkbox" name="q1" value="Pomme rouge"> Pomme rouge</label><br>
+
+  <p>2️ Quels animaux pondent des œufs ?</p>
+  <label><input type="checkbox" name="q2" value="Poulet"> Poulet</label><br>
+  <label><input type="checkbox" name="q2" value="Serpent"> Serpent</label><br>
+  <label><input type="checkbox" name="q2" value="Chien"> Chien</label><br>
+  <label><input type="checkbox" name="q2" value="Chat"> Chat</label><br>
+
+  <p>3️ Quelles sont des capitales européennes ?</p>
+  <label><input type="checkbox" name="q3" value="Paris"> Paris</label><br>
+  <label><input type="checkbox" name="q3" value="Berlin"> Berlin</label><br>
+  <label><input type="checkbox" name="q3" value="New York"> New York</label><br>
+  <label><input type="checkbox" name="q3" value="Tokyo"> Tokyo</label><br>
+
+  <p>4️ Combien font 9 × 3 ?</p>
+  <label><input type="checkbox" name="q4" value="27"> 27</label><br>
+  <label><input type="checkbox" name="q4" value="21"> 21</label><br>
+  <label><input type="checkbox" name="q4" value="24"> 24</label><br>
+
+  <p>5️ Quelle est la planète la plus proche du Soleil ?</p>
+  <label><input type="checkbox" name="q5" value="Mercure"> Mercure</label><br>
+  <label><input type="checkbox" name="q5" value="Venus"> Vénus</label><br>
+  <label><input type="checkbox" name="q5" value="Terre"> Terre</label><br>
+
+</form>
+
+<br>
+<button onclick="initialiser()">Initialiser</button>
+<button onclick="corriger()">Corriger</button>
+<button onclick="afficherCorrige()">Afficher le corrigé</button>
+
+<script>
+ 
+  const bonnesReponses = {
+    q1: ["Banane", "Citron"],
+    q2: ["Poulet", "Serpent"],
+    q3: ["Paris", "Berlin"],
+    q4: ["27"],
+    q5: ["Mercure"]
+  };
+
+  function initialiser() {
+    document.getElementById("qcmForm").reset();
+  }
+
+  function corriger() {
+    let score = 0;
+    let total = 5;
+    let fenetre = window.open("", "", "width=500,height=400");
+    fenetre.document.write("<h2>Résultats du QCM</h2><ul>");
+
+    for (let i = 1; i <= total; i++) {
+      let question = "q" + i;
+      let cochées = Array.from(document.querySelectorAll(`input[name="${question}"]:checked`)).map(e => e.value);
+      let bonnes = bonnesReponses[question];
+
+      if (JSON.stringify(cochées.sort()) === JSON.stringify(bonnes.sort())) {
+        fenetre.document.write(`<li>Question ${i} : <span class="correct">Bonne réponse ✅</span></li>`);
+        score++;
+      } else {
+        fenetre.document.write(`<li>Question ${i} : ❌ Mauvaise réponse</li>`);
+      }
+    }
+
+    fenetre.document.write(`</ul><p><strong>Score final : ${score}/${total}</strong></p>`);
+  }
+
+  function afficherCorrige() {
+    let fenetre = window.open("", "", "width=600,height=500");
+    fenetre.document.write("<h2>Corrigé du QCM</h2><ul>");
+
+    for (let i = 1; i <= 5; i++) {
+      let bonnes = bonnesReponses["q" + i];
+      fenetre.document.write(`<li>Question ${i} : <span class='correct'>${bonnes.join(", ")}</span></li>`);
+    }
+
+    fenetre.document.write("</ul>");
+  }
+</script>
+
+</body>
+</html>
+
